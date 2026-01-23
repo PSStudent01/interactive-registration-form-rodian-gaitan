@@ -15,20 +15,104 @@ const confirmPasswordErrorEl = document.getElementById("confirmPasswordError")
 
 
 let userNames = []
-
+//Making Username persistent across browsers and sessions by saving username to Local Storage
 /* while this code appears to work, it's populating every username entered, rather than the very last one entered, which is what we need. COME BACK TO THIS*/
 if(localStorage){
-         localStorage.clear()
+        //localStorage.clear()
         let userName = JSON.parse(localStorage.getItem("userNames"))
         usernameEl.value = userName
    }
 
+
+// the submit form automatically!!!
+registrationFormEl.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  let formIsValid = true;
+  let firstInvalidField = null;
+
+  //Validating Username
+if (usernameEl.validity.valueMissing) {
+  usernameErrorEl.textContent = "Username is required.";
+            formIsValid = false;
+            firstInvalidField ??= usernameEl;
+} else if (usernameEl.validity.tooShort) {
+  usernameErrorEl.textContent = "Username must be at least 3 characters.";
+            formIsValid = false;
+            firstInvalidField ??= usernameEl;
+} else if (usernameEl.validity.tooLong) {
+  usernameErrorEl.textContent = "Username must be no more than 20 characters.";
+            formIsValid = false;
+            firstInvalidField ??= usernameEl;
+} else {
+  usernameErrorEl.textContent = "";
+}
+
+//Validating Email
+if (emailEl.validity.valueMissing) {
+  emailErrorEl.textContent = "Email is required.";
+            formIsValid = false;
+            firstInvalidField ??= emailEl;
+} else if (emailEl.validity.typeMismatch) {
+  emailErrorEl.textContent = "Please enter a valid email address.";
+            formIsValid = false;
+            firstInvalidField ??= emailEl;
+} else {
+  emailErrorEl.textContent = "";
+}
+
+//Validating Password
+if (passwordEl.validity.valueMissing) {
+  passwordErrorEl.textContent = "Password is required.";
+             formIsValid = false;
+            firstInvalidField ??= passwordEl;
+} else if (passwordEl.validity.tooShort) {
+  passwordErrorEl.textContent = "Password must be at least 8 characters long.";
+             formIsValid = false;
+            firstInvalidField ??= passwordEl;
+} else {
+  passwordErrorEl.textContent = "";
+}
+
+//Confirming Password
+if (confirmPasswordEl.validity.valueMissing) {
+  confirmPasswordErrorEl.textContent = "Please confirm your password.";
+             formIsValid = false;
+            firstInvalidField ??= confirmPasswordEl;
+} else if (confirmPasswordEl.value !== passwordEl.value) {
+  confirmPasswordErrorEl.textContent = "Passwords do not match.";
+             formIsValid = false;
+             firstInvalidField ??= confirmPasswordEl;
+} else {
+  confirmPasswordErrorEl.textContent = "";
+}
+
+
+// IF INVALID → FOCUS FIRST INVALID FIELD
+  if (!formIsValid) {
+    firstInvalidField.focus();
+    return;
+  }
+
+  // IF VALID
+  alert("Registration successful!");
+  localStorage.setItem("username", usernameEl.value);
+  registrationFormEl.reset();
+
+
+})
+
+
+//Uncomment this button event listener  and cooment out the form event listener if you wish the submit by Clicking the button.!!!
+/*   
 regbtnEl.addEventListener("click", function(event) {
     event.preventDefault(); // prevents form from submitting allowing array to populate in console
     userNames.push(usernameEl.value);
     console.log(userNames);
     localStorage.setItem("userNames", JSON.stringify(userNames) )
 
+
+//Validating Username
 if (usernameEl.validity.valueMissing) {
   usernameErrorEl.textContent = "Username is required.";
 } else if (usernameEl.validity.tooShort) {
@@ -39,6 +123,7 @@ if (usernameEl.validity.valueMissing) {
   usernameErrorEl.textContent = "";
 }
 
+//Validating Email
 if (emailEl.validity.valueMissing) {
   emailErrorEl.textContent = "Email is required.";
 } else if (emailEl.validity.typeMismatch) {
@@ -47,6 +132,7 @@ if (emailEl.validity.valueMissing) {
   emailErrorEl.textContent = "";
 }
 
+//Validating Password
 if (passwordEl.validity.valueMissing) {
   passwordErrorEl.textContent = "Password is required.";
 } else if (passwordEl.validity.tooShort) {
@@ -55,6 +141,7 @@ if (passwordEl.validity.valueMissing) {
   passwordErrorEl.textContent = "";
 }
 
+//Confirming Password
 if (confirmPasswordEl.validity.valueMissing) {
   confirmPasswordErrorEl.textContent = "Please confirm your password.";
 } else if (confirmPasswordEl.value !== passwordEl.value) {
@@ -63,75 +150,9 @@ if (confirmPasswordEl.validity.valueMissing) {
   confirmPasswordErrorEl.textContent = "";
 }
 
-
 });
 
-
-/*
-if (usernameEl.validity.valueMissing) {
-  usernameErrorEl.textContent = "Username is required.";
-} else {
-  usernameErrorEl.textContent = "";
-}
 */
-
-
-
-
-
-/*
-if (usernameEl.validity.valueMissing) {
-  usernameErrorEl.textContent = "Username is required.";
-} else if (usernameEl.validity.tooShort) {
-  usernameErrorEl.textContent = "Username must be at least 3 characters.";
-} else if (usernameEl.validity.tooLong) {
-  usernameErrorEl.textContent = "Username must be no more than 20 characters.";
-} else {
-  usernameErrorEl.textContent = "";
-}
-*/
-
-
-
-
-
-
-
-
-
-
-
-/*
-usernameEl.addEventListener("input", function() {
-    if (usernameEl.validity.valueMissing) {
-        usernameErrorEl.textContent = "Username is required";
-    } else {
-        usernameErrorEl.textContent = " "; 
-    }
-});
-*/
-
-
-/*
-emailEl.addEventListener("input", function() {}
-passwordEl.addEventListener("input", function() {}
-confirmPasswordEl.addEventListener("input", function() {}
-*/
-
-
-/*
-//let userName = " "
-let userName = []
-//console.log(userName)  
-if (userName){
-    //console.log(userName)
-    //usernameEl.push(userName) //push only for arrays
-    //usernameEl.innerHTML = userName
-    usernameEl.value = userName
-}
-*/
-
-
 
 
 
