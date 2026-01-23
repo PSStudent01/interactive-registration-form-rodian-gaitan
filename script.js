@@ -15,13 +15,15 @@ const confirmPasswordErrorEl = document.getElementById("confirmPasswordError")
 
 
 
-let userNames = []
+//let userNames = []
 //Making Username persistent across browsers and sessions by saving username to Local Storage
 /* while this code appears to work, it's populating every username entered, rather than the very last one entered, which is what we need. COME BACK TO THIS*/
 if(localStorage){
         //localStorage.clear()
-        let userName = JSON.parse(localStorage.getItem("userNames"))
+        //let userName = JSON.parse(localStorage.getItem("userNames"))
+        let userName = localStorage.getItem("username")
         usernameEl.value = userName
+        //usernameEl.innerHTML = userName
    }
 
 
@@ -30,7 +32,7 @@ registrationFormEl.addEventListener("submit", function (event) {
   event.preventDefault();
 
                                                 //localStorage.setItem("userNames", JSON.stringify(userNames) )
-                                                localStorage.setItem("username", usernameEl.value);
+                                                //localStorage.setItem("username", usernameEl.value);
 
 
   let formIsValid = true;
@@ -75,7 +77,12 @@ if (passwordEl.validity.valueMissing) {
   passwordErrorEl.textContent = "Password must be at least 8 characters long.";
              formIsValid = false;
             firstInvalidField ??= passwordEl;
-} else {
+} else if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/.test(passwordEl.value)) {
+    passwordErrorEl.textContent =
+      "Password must include at least 1 uppercase letter, 1 lowercase letter, and 1 number.";
+    formIsValid = false;
+    firstInvalidField ??= passwordEl;
+}else {
   passwordErrorEl.textContent = "";
 }
 
