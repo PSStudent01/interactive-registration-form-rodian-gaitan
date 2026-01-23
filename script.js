@@ -14,6 +14,7 @@ const passwordErrorEl = document.getElementById("passwordError")
 const confirmPasswordErrorEl = document.getElementById("confirmPasswordError")
 
 
+
 let userNames = []
 //Making Username persistent across browsers and sessions by saving username to Local Storage
 /* while this code appears to work, it's populating every username entered, rather than the very last one entered, which is what we need. COME BACK TO THIS*/
@@ -27,6 +28,10 @@ if(localStorage){
 // the submit form automatically!!!
 registrationFormEl.addEventListener("submit", function (event) {
   event.preventDefault();
+
+                                                //localStorage.setItem("userNames", JSON.stringify(userNames) )
+                                                localStorage.setItem("username", usernameEl.value);
+
 
   let formIsValid = true;
   let firstInvalidField = null;
