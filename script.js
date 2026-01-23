@@ -15,9 +15,21 @@ const passwordErrorEl = document.getElementById("passwordError")
 const confirmPasswordErrorEl = document.getElementById("confirmPasswordError")
 
 
+if (!usernameEl.value){
+    
+
+}
 
 
-      
+
+/*
+inputBtn.addEventListener("click", function() {
+    myLeads.push(inputEl.value)
+    inputEl.value = ""
+    localStorage.setItem("myLeads", JSON.stringify(myLeads) )
+    renderLeads()
+*/
+   
 
 
 
