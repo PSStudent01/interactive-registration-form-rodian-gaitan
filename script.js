@@ -8,28 +8,39 @@ const passwordEl = document.getElementById("password")
 const confirmPasswordEl = document.getElementById("confirmPassword")
 const regbtnEl = document.getElementById("reg-btn")
 
-
 const usernameErrorEl = document.getElementById("usernameError")
 const emailErrorEl = document.getElementById("emailError")
 const passwordErrorEl = document.getElementById("passwordError")
 const confirmPasswordErrorEl = document.getElementById("confirmPasswordError")
 
-
-if (!usernameEl.value){
-    
-
+/*
+//let userName = " "
+let userName = []
+//console.log(userName)  
+if (userName){
+    //console.log(userName)
+    //usernameEl.push(userName) //push only for arrays
+    //usernameEl.innerHTML = userName
+    usernameEl.value = userName
 }
-
-
-
-/*
-inputBtn.addEventListener("click", function() {
-    myLeads.push(inputEl.value)
-    inputEl.value = ""
-    localStorage.setItem("myLeads", JSON.stringify(myLeads) )
-    renderLeads()
 */
-   
+
+let userNames = []
+
+
+/* while this code appears to work, it's populating every username entered, rather than the very last one entered, which is what we need. COME BACK TO THIS*/
+if(localStorage){
+        //localStorage.clear()
+        let userName = JSON.parse(localStorage.getItem("userNames"))
+        usernameEl.value = userName
+   }
+
+regbtnEl.addEventListener("click", function(event) {
+    event.preventDefault(); // prevents form from submitting allowing array to populate in console
+    userNames.push(usernameEl.value);
+    console.log(userNames);
+    localStorage.setItem("userNames", JSON.stringify(userNames) )
+});
 
 
 
@@ -39,10 +50,4 @@ inputBtn.addEventListener("click", function() {
 
 
 
-/*
-<input type="text" id="username" name="username"></input>
-<input type="email" id="email" name="email" required="">
-<input type="password" id="password" name="password">
-<input type="password" id="confirmPassword" name="confirmPassword">
-<button type="submit" id="reg-btn">Register</button>
-*/
+
