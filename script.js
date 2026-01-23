@@ -88,18 +88,16 @@ if (confirmPasswordEl.validity.valueMissing) {
 }
 
 
-// IF INVALID → FOCUS FIRST INVALID FIELD
+// 
   if (!formIsValid) {
     firstInvalidField.focus();
     return;
   }
 
-  // IF VALID
+  //
   alert("Registration successful!");
   localStorage.setItem("username", usernameEl.value);
   registrationFormEl.reset();
-
-
 })
 
 
